@@ -815,8 +815,7 @@ export function rewindRefusal(error: unknown): {
   }
   if (code === "session_taken_over") {
     return {
-      sentence:
-        "This session is taken over at its machine, so go back there.",
+      sentence: "This session is taken over at its machine, so go back there.",
       readAgain: false,
     };
   }

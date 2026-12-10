@@ -240,8 +240,8 @@ export function AgentSessionView({
               : view?.kind === "subagent"
                 ? "Read only: this subagent's messages and tool names, from your own session."
                 : view?.kind === "export"
-                ? "Saves your conversation with this agent as a file. Nothing is sent anywhere."
-                : "Read only, from your own session with this agent."}
+                  ? "Saves your conversation with this agent as a file. Nothing is sent anywhere."
+                  : "Read only, from your own session with this agent."}
           </DialogDescription>
         </DialogHeader>
         {failed ? (
