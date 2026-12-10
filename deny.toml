@@ -60,6 +60,39 @@ ignore = [
     { id = "RUSTSEC-2026-0370", reason = "zvariant unmaintained (merged into zbus 6); transitive via zbus 5.19 for the Linux keyring; no compatible upgrade yet" },
     { id = "RUSTSEC-2026-0371", reason = "zbus_names unmaintained (merged into zbus 6); transitive via zbus 5.19 for the Linux keyring; no compatible upgrade yet" },
     { id = "RUSTSEC-2026-0372", reason = "zvariant_derive unmaintained (merged into zbus 6); transitive via zbus 5.19 for the Linux keyring; no compatible upgrade yet" },
+    # Added 2026-12-10 (M-6071); every entry below is tracked by M-6072 and
+    # must be re-argued or removed by 2027-03-01. serde_json, url, rmcp and
+    # curve25519-dalek 5.x were upgraded in the lockfile instead of ignored.
+    #
+    # Dev-only in this lockfile: zip 8.6.0, libsqlite3-sys 0.38.2 (rusqlite
+    # 0.40) and curve25519-dalek 4.1.3 (crypto_box 0.9) arrive only through
+    # mesh-llm v0.76.2 under the examples-only buzz-mesh-smoke dev-dependency;
+    # `cargo tree --workspace --all-features -e normal,build --target all -i`
+    # prints nothing for each. No mesh-llm tag fixes all three (v0.80.0 is on
+    # zip 9.0.5 but still rusqlite 0.40.2 and crypto_box 0.9.1). The shipped
+    # desktop graph argues these separately in desktop/src-tauri/deny.toml.
+    { id = "RUSTSEC-2026-0545", reason = "zip 8.6.0 dev-only (buzz-mesh-smoke examples via mesh-llm v0.76.2); M-6072; revisit 2027-03-01" },
+    { id = "RUSTSEC-2026-0546", reason = "zip 8.6.0 dev-only (buzz-mesh-smoke examples via mesh-llm v0.76.2); M-6072; revisit 2027-03-01" },
+    { id = "RUSTSEC-2026-0547", reason = "zip 8.6.0 dev-only (buzz-mesh-smoke examples via mesh-llm v0.76.2); M-6072; revisit 2027-03-01" },
+    { id = "RUSTSEC-2026-0548", reason = "zip 8.6.0 dev-only (buzz-mesh-smoke examples via mesh-llm v0.76.2); M-6072; revisit 2027-03-01" },
+    { id = "RUSTSEC-2026-0459", reason = "libsqlite3-sys 0.38.2 dev-only (rusqlite 0.40 in mesh-llm-log-store via buzz-mesh-smoke examples); M-6072; revisit 2027-03-01" },
+    # curve25519-dalek: 5.0.0 is upgraded to 5.1.0; this id stays only for the
+    # dev-only 4.1.3, whose AVX-512 backend is compiled only on nightly
+    # (build.rs cfg(nightly)); this workspace builds with stable 1.95.0.
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.1.3 dev-only via mesh-llm crypto_box 0.9; AVX-512 backend needs nightly, Buzz builds stable; 5.x upgraded to 5.1.0; M-6072; revisit 2027-03-01" },
+    # kube-client 2.0.1: the flaw is in the openssl-tls connector only. kube is
+    # built with default-features = false, features = ["client", "rustls-tls"];
+    # openssl is not in the graph (`cargo tree -i openssl` prints nothing),
+    # and the advisory names rustls-tls as the workaround. The fixed kube 4.2.1
+    # needs k8s-openapi 0.28, which drops the v1_31 target (minimum v1_32),
+    # a cluster-compatibility decision tracked in M-6072.
+    { id = "RUSTSEC-2026-0600", reason = "kube-client openssl-tls connector not compiled (rustls-tls only, no openssl in graph); kube 4.2.1 needs k8s-openapi 0.28 (v1_32 floor); M-6072; revisit 2027-03-01" },
+    # chrono and humantime: unmaintained notices, not vulnerabilities, with no
+    # patched version. chrono is used across the workspace; humantime arrives
+    # via object_store (buzz-azure-storage). Replacement is a jiff/time
+    # migration tracked in M-6072.
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, not vulnerable; no patched release; jiff/time migration tracked in M-6072; revisit 2027-03-01" },
+    { id = "RUSTSEC-2026-0542", reason = "humantime unmaintained (wraps chrono), not vulnerable; via object_store; no patched release; M-6072; revisit 2027-03-01" },
 ]
 
 [licenses]
