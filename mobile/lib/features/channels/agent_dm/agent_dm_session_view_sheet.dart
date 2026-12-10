@@ -456,14 +456,15 @@ class _SubagentSheet extends HookConsumerWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton(
-                onPressed: loading.value
-                    ? null
-                    : () => unawaited(load(cursor)),
+                onPressed: loading.value ? null : () => unawaited(load(cursor)),
                 child: const Text('Older messages'),
               ),
             ),
           if (list != null && list.isEmpty)
-            Text('Kiingo keeps no messages for this subagent yet.', style: muted),
+            Text(
+              'Kiingo keeps no messages for this subagent yet.',
+              style: muted,
+            ),
           for (final turn in list ?? const <AgentDmSubagentTurn>[])
             Padding(
               key: ValueKey(turn.id),
@@ -479,7 +480,10 @@ class _SubagentSheet extends HookConsumerWidget {
                       ),
                     ),
                   if (turn.omitted > 0)
-                    Text('${turn.omitted} earlier steps not shown', style: muted),
+                    Text(
+                      '${turn.omitted} earlier steps not shown',
+                      style: muted,
+                    ),
                   for (final step in turn.steps) Text(step, style: muted),
                   if (turn.reply case final reply?) SelectableText(reply),
                 ],

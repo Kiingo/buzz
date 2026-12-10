@@ -963,7 +963,9 @@ class AgentDmSessionViewActions {
       'scope': scope,
       'idempotency_key': idempotencyKey,
     });
-    return _text(_map(_map(_map(answer)?['data'])?['acknowledgement'])?['text']) ??
+    return _text(
+          _map(_map(_map(answer)?['data'])?['acknowledgement'])?['text'],
+        ) ??
         'Asked. Your next message goes back to that point.';
   }
 
